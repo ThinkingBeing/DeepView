@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepView - 研究管理平台</title>
+    <!-- Arco Design Vue CSS -->
+    <link rel="stylesheet" href="arco.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            position: relative;
+        }
+        
+        /* 确保模态框遮罩层能够完全覆盖页面 */
+        .arco-modal-mask {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 2000 !important;
+            background-color: rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .arco-modal-wrapper {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 2001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .arco-modal {
+            position: relative !important;
+            z-index: 2002 !important;
+            max-height: 90vh !important;
+            overflow-y: auto !important;
+            background: #fff !important;
+            border-radius: 8px !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        /* 确保页面内容不会覆盖模态框 */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sidebar {
+            width: 200px;
+            background-color: #fff;
+            border-right: 1px solid #e5e6eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sidebar .arco-menu {
+            border-right: none;
+            background: transparent;
+        }
+        
+        .sidebar .arco-menu-item {
+            margin: 4px 8px;
+            border-radius: 6px;
+            height: 40px;
+            line-height: 40px;
+            padding: 0 12px;
+        }
+        
+        .sidebar .arco-menu-item:hover {
+            background-color: #f2f3f5;
+        }
+        
+        .sidebar .arco-menu-item-selected {
+            background-color: #e8f4ff;
+            color: #165dff;
+            font-weight: 500;
+        }
+        
+        .sidebar .arco-menu-item .arco-menu-icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        
+        .page-header {
+            margin-bottom: 24px;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1d2129;
+            margin: 0;
+        }
+        
+        .content-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #86909c;
+        }
+        
+        .empty-state .arco-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        
+        .loading-container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        /* Card Grid Layout */
+        .card-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        /* Research Card Specific Styles */
+        .research-card {
+            width: 100%;
+        }
+
+        .research-card .arco-card-header {
+            background: #f7f8fa;
+            border-bottom: 1px solid #e5e6eb;
+        }
+
+        .research-card .arco-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1d2129;
+        }
+
+        /* 报告卡片容器样式 */
+        .report-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* 全宽子卡片样式 */
+        .full-width-card {
+            width: 100%;
+            margin-bottom: 0;
+        }
+
+        .inner-report-card {
+            border: 1px solid #e5e6eb;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .inner-report-card:hover {
+            border-color: #165dff;
+            box-shadow: 0 2px 8px rgba(22, 93, 255, 0.1);
+        }
+
+        /* 主题详情页面样式 */
+        .topic-detail-content {
+            padding: 20px 0;
+        }
+        
+        .topic-info h3 {
+            margin-bottom: 16px;
+            color: #1d2129;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+        
+        .info-label {
+            min-width: 80px;
+            color: #86909c;
+            font-size: 14px;
+            margin-right: 12px;
+        }
+        
+        .info-value {
+            color: #1d2129;
+            font-size: 14px;
+            flex: 1;
+            word-break: break-word;
+        }
+        
+        .divider {
+            height: 1px;
+            background-color: #e5e6eb;
+            margin: 24px 0;
+        }
+        
+        .reports-section h3 {
+            margin-bottom: 16px;
+            color: #1d2129;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .reports-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .report-item {
+            border: 1px solid #e5e6eb;
+            border-radius: 6px;
+            padding: 16px;
+            background: #fff;
+        }
+        
+        .report-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .report-title {
+            font-weight: 500;
+            color: #1d2129;
+            font-size: 14px;
+        }
+        
+        .report-date, .report-size {
+            color: #86909c;
+            font-size: 12px;
+        }
+        
+        .report-preview {
+            color: #4e5969;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .report-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .empty-reports {
+            text-align: center;
+            color: #86909c;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        .empty-reports > div:first-child {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .arco-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e5e6eb;
+        }
+
+        .arco-card-hoverable:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .arco-card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e5e6eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .arco-card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d2129;
+        }
+
+        .arco-card-body {
+            padding: 20px;
+        }
+
+        .arco-card-actions {
+            padding: 12px 20px;
+            border-top: 1px solid #e5e6eb;
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Arco Statistic Styles */
+        .arco-statistic {
+            text-align: center;
+        }
+
+        .arco-statistic-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1d2129;
+        }
+
+        .arco-statistic-suffix {
+            font-size: 14px;
+            color: #86909c;
+            margin-left: 4px;
+        }
+
+        /* Arco Space Styles */
+        .arco-space {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .arco-space-small {
+            gap: 8px;
+        }
+
+        /* Arco List Styles */
+        .arco-list {
+            overflow-y: auto;
+        }
+
+        .arco-list-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #f2f3f5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .arco-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .arco-list-item-meta {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .arco-list-item-meta-content {
+            flex: 1;
+        }
+
+        .arco-list-item-meta-title {
+            font-size: 14px;
+            color: #1d2129;
+            margin-bottom: 4px;
+        }
+
+        .arco-list-item-meta-description {
+            font-size: 12px;
+            color: #86909c;
+        }
+
+        /* 内部卡片样式 */
+        .inner-report-card {
+            border: 1px solid #f2f3f5;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+
+        .inner-report-card:hover {
+            border-color: #165dff;
+            background: #ffffff;
+        }
+
+        .report-preview {
+            color: #4e5969;
+            font-size: 13px;
+            line-height: 1.5;
+            max-height: 60px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .report-date {
+            font-size: 12px;
+            color: #86909c;
+        }
+
+        /* Research Card Specific Styles */
+        .research-stats {
+            margin-bottom: 16px;
+        }
+
+        .research-files {
+            margin-top: 16px;
+        }
+
+        .files-header {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1d2129;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .more-files {
+            text-align: center;
+            padding: 8px 0;
+            color: #86909c;
+            font-size: 12px;
+        }
+        
+        /* 移除旧的研究项目样式 */
+        .research-item {
+            display: none;
+        }
+        
+        .modal-form .arco-form-item {
+            margin-bottom: 20px;
+        }
+        
+        .modal-form {
+            max-width: 100%;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            padding: 0 10px;
+        }
+        
+        .modal-form .arco-form-item-content {
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .modal-form .arco-input,
+        .modal-form .arco-textarea,
+        .modal-form .arco-select {
+            width: 100% !important;
+            box-sizing: border-box;
+        }
+        
+        .modal-form .arco-form-item-label {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 80px;
+            max-width: 120px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .modal-form {
+                padding: 0 5px;
+            }
+            
+            .modal-form .arco-form-item-label {
+                min-width: 60px;
+                max-width: 80px;
+                font-size: 14px;
+            }
+            
+            .modal-form .arco-form-item {
+                margin-bottom: 15px;
+            }
+        }
+        
+        .sources-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .loading-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="app-container">
+            <!-- 左侧导航栏 -->
+            <div class="sidebar">
+                <a-menu 
+                    :selected-keys="[currentRoute]" 
+                    @menu-item-click="handleMenuClick"
+                    :style="{ height: '100%', borderRight: 'none' }"
+                >
+                    <a-menu-item menu-key="home">
+                        <template #icon>
+                            <icon-home />
+                        </template>
+                        主页
+                    </a-menu-item>
+                    <a-menu-item menu-key="topics">
+                        <template #icon>
+                            <icon-book />
+                        </template>
+                        研究主题
+                    </a-menu-item>
+                    <a-menu-item menu-key="sources">
+                        <template #icon>
+                            <icon-database />
+                        </template>
+                        信息源
+                    </a-menu-item>
+                </a-menu>
+            </div>
+            
+            <!-- 主内容区域 -->
+            <div class="main-content">
+                <!-- 主页 -->
+                <div v-if="currentRoute === 'home'">
+                    <div class="page-header">
+                        <h1 class="page-title">研究任务列表</h1>
+                    </div>
+                    
+                    <div v-if="loading.results" class="loading-container">
+                        <a-spin size="large" />
+                    </div>
+                    
+                    <div v-else-if="results.length === 0" class="empty-state">
+                        <icon-file-text />
+                        <div>暂无研究结果</div>
+                        <div style="margin-top: 8px; font-size: 14px;">
+                            请先在研究主题中创建并运行研究任务
+                        </div>
+                    </div>
+                    
+                    <div v-else class="card-grid">
+                        <!-- 外层卡片：显示研究主题 -->
+                        <a-card 
+                            v-for="result in groupedResults" 
+                            :key="result.project" 
+                            class="research-card"
+                        >
+                            <template #title>
+                                {{ result.project }}
+                            </template>
+                            <template #extra>
+                                <a-space>
+                                    <a-statistic 
+                                        :value="result.files.length" 
+                                        suffix="个报告"
+                                        :value-style="{ fontSize: '14px', fontWeight: '500', color: '#86909c' }"
+                                    />
+                                    <a-button type="text" size="small" @click="viewTopicDetail(result.project)">
+                                        <template #icon>
+                                            <icon-more />
+                                        </template>
+                                        查看详情
+                                    </a-button>
+                                </a-space>
+                            </template>
+                            
+                            <!-- 内层卡片：显示报告详情 -->
+                            <div class="report-cards-container">
+                                <a-card 
+                                    v-for="file in result.files" 
+                                    :key="file.filename"
+                                    class="inner-report-card full-width-card"
+                                    size="small"
+                                    hoverable
+                                >
+                                    <template #title>
+                                        <a 
+                                            :href="'#'" 
+                                            @click.prevent="openReportInNewWindow(file)"
+                                            style="color: #1890ff; text-decoration: none; cursor: pointer;"
+                                            @mouseover="$event.target.style.textDecoration = 'underline'"
+                                            @mouseout="$event.target.style.textDecoration = 'none'"
+                                        >
+                                            {{ getReportTitle(file.filename) }}
+                                        </a>
+                                    </template>
+                                    <template #extra>
+                                        <span class="report-date">{{ formatDate(file.modifiedAt) }}</span>
+                                    </template>
+                                    
+                                    <!-- 报告内容预览 -->
+                                    <div class="report-preview">
+                                        {{ getReportPreview(file.content) }}
+                                    </div>
+                                </a-card>
+                            </div>
+                        </a-card>
+                    </div>
+                </div>
+                
+                <!-- 研究主题 -->
+                <div v-if="currentRoute === 'topics'">
+                    <div class="page-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h1 class="page-title">研究主题列表</h1>
+                            <a-button type="primary" @click="showTopicModal()">
+                                <template #icon>
+                                    <icon-plus />
+                                </template>
+                                新增主题
+                            </a-button>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <a-table 
+                            :columns="topicColumns" 
+                            :data="topics" 
+                            :loading="loading.topics"
+                            :pagination="false"
+                        >
+                            <template #enabled="{ record }">
+                                <a-switch 
+                                    :model-value="record.enabled" 
+                                    @change="toggleTopicEnabled(record)"
+                                />
+                            </template>
+                            <template #sources="{ record }">
+                                <div class="sources-tags">
+                                    <a-tag v-for="source in record.sources" :key="source" size="small">
+                                        {{ source }}
+                                    </a-tag>
+                                </div>
+                            </template>
+                            <template #actions="{ record }">
+                                <a-button-group size="small">
+                                    <a-button @click="runTopic(record)">
+                                        <template #icon>
+                                            <icon-play-arrow />
+                                        </template>
+                                        运行
+                                    </a-button>
+                                    <a-button @click="showTopicModal(record)">
+                                        <template #icon>
+                                            <icon-edit />
+                                        </template>
+                                        编辑
+                                    </a-button>
+                                    <a-popconfirm 
+                                        content="确定要删除这个研究主题吗？" 
+                                        @ok="deleteTopic(record)"
+                                    >
+                                        <a-button status="danger">
+                                            <template #icon>
+                                                <icon-delete />
+                                            </template>
+                                            删除
+                                        </a-button>
+                                    </a-popconfirm>
+                                </a-button-group>
+                            </template>
+                        </a-table>
+                    </div>
+                </div>
+                
+                <!-- 信息源 -->
+                <div v-if="currentRoute === 'sources'">
+                    <div class="page-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h1 class="page-title">信息源列表</h1>
+                            <a-button type="primary" @click="showSourceModal()">
+                                <template #icon>
+                                    <icon-plus />
+                                </template>
+                                新增信息源
+                            </a-button>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <a-table 
+                            :columns="sourceColumns" 
+                            :data="sources" 
+                            :loading="loading.sources"
+                            :pagination="false"
+                        >
+                            <template #actions="{ record }">
+                                <a-button-group size="small">
+                                    <a-button @click="showSourceModal(record)">
+                                        <template #icon>
+                                            <icon-edit />
+                                        </template>
+                                        编辑
+                                    </a-button>
+                                    <a-popconfirm 
+                                        content="确定要删除这个信息源吗？" 
+                                        @ok="deleteSource(record)"
+                                    >
+                                        <a-button status="danger">
+                                            <template #icon>
+                                                <icon-delete />
+                                            </template>
+                                            删除
+                                        </a-button>
+                                    </a-popconfirm>
+                                </a-button-group>
+                            </template>
+                        </a-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 研究主题弹窗 -->
+        <a-modal 
+            v-model:visible="topicModalVisible" 
+            width="800px"
+            :mask-closable="false"
+            :esc-to-close="false"
+            @ok="saveTopic"
+            @cancel="resetTopicForm"
+        >
+            <template #title>
+                {{ editingTopic ? '编辑研究主题' : '新增研究主题' }}
+            </template>
+            <a-form :model="topicForm" class="modal-form">
+                <a-form-item label="主题名称" required>
+                    <a-input v-model="topicForm.name" placeholder="请输入主题名称" />
+                </a-form-item>
+                <a-form-item label="提示词" required>
+                    <a-textarea 
+                        v-model="topicForm.prompt" 
+                        placeholder="请输入研究提示词"
+                        :rows="8"
+                        :auto-size="{ minRows: 8, maxRows: 12 }"
+                    />
+                </a-form-item>
+                <a-form-item label="信息源" required>
+                    <a-select 
+                        v-model="topicForm.sources" 
+                        :multiple="true"
+                        placeholder="选择信息源"
+                        :options="sourceOptions"
+                        :allow-search="true"
+                        :allow-clear="true"
+                        :max-tag-count="3"
+                        :style="{ width: '100%' }"
+                    />
+                </a-form-item>
+                <a-form-item label="推送方式">
+                    <a-select v-model="topicForm.push" placeholder="选择推送方式">
+                        <a-option value="feishu">飞书</a-option>
+                        <a-option value="console">控制台</a-option>
+                    </a-select>
+                </a-form-item>
+                <a-form-item label="启用状态">
+                    <a-switch v-model="topicForm.enabled" />
+                </a-form-item>
+            </a-form>
+        </a-modal>
+        
+        <!-- 信息源弹窗 -->
+        <a-modal 
+            v-model:visible="sourceModalVisible" 
+            width="600px"
+            @ok="saveSource"
+            @cancel="resetSourceForm"
+        >
+            <template #title>
+                {{ editingSource ? '编辑信息源' : '新增信息源' }}
+            </template>
+            <a-form :model="sourceForm" class="modal-form">
+                <a-form-item label="信息源名称" required>
+                    <a-input v-model="sourceForm.Name" placeholder="请输入信息源名称" />
+                </a-form-item>
+                <a-form-item label="类型" required>
+                    <a-input v-model="sourceForm.Type" placeholder="请输入信息源类型，如：网页爬取" />
+                </a-form-item>
+                <a-form-item label="描述" required>
+                    <a-textarea 
+                        v-model="sourceForm.Description" 
+                        placeholder="请输入信息源描述"
+                        :rows="3"
+                    />
+                </a-form-item>
+                <a-form-item label="获取信息方式" required>
+                    <a-textarea 
+                        v-model="sourceForm.HowToGetInfo" 
+                        placeholder="请输入如何获取信息的详细说明"
+                        :rows="4"
+                    />
+                </a-form-item>
+            </a-form>
+        </a-modal>
+        
+        <!-- 研究主题详情弹窗 -->
+        <a-modal 
+            v-model:visible="topicDetailVisible" 
+            width="900px"
+            :footer="false"
+            @cancel="closeTopicDetail"
+        >
+            <template #title>
+                研究主题详情 - {{ selectedTopicDetail.name }}
+            </template>
+            <div class="topic-detail-content">
+                <div class="topic-info">
+                    <h3>主题信息</h3>
+                    <div class="info-item">
+                        <span class="info-label">主题名称:</span>
+                        <span class="info-value">{{ selectedTopicDetail.name }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">报告数量:</span>
+                        <span class="info-value">{{ selectedTopicDetail.reportCount }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">提示词:</span>
+                        <span class="info-value">{{ selectedTopicDetail.prompt }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">推送方式:</span>
+                        <span class="info-value">{{ selectedTopicDetail.pushMethod }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">启用状态:</span>
+                        <span class="info-value">{{ selectedTopicDetail.enabled ? '已启用' : '已禁用' }}</span>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="reports-section">
+                    <h3>研究报告列表</h3>
+                    <div v-if="selectedTopicDetail.reports && selectedTopicDetail.reports.length > 0" class="reports-list">
+                        <div v-for="report in selectedTopicDetail.reports" :key="report.filename" class="report-item">
+                            <div class="report-meta">
+                                <div class="report-title">{{ getReportTitle(report.filename) }}</div>
+                                <div class="report-date">{{ formatDate(report.date) }}</div>
+                                <div class="report-size">{{ report.size }}</div>
+                            </div>
+                            <div class="report-preview">{{ getReportPreview(report.content) }}</div>
+                            <div class="report-actions">
+                                <a-button type="primary" size="small">
+                                    <icon-eye />
+                                    查看报告
+                                </a-button>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="empty-reports">
+                        暂无研究报告
+                    </div>
+                </div>
+            </div>
+        </a-modal>
+    </div>
+
+    <!-- Vue 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.3.4/dist/vue.global.min.js"></script>
+    
+    <!-- Arco Design Vue -->
+    <script src="arco-vue.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

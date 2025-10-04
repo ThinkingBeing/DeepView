@@ -1,0 +1,559 @@
+/* Arco Design Vue 样式 */
+
+/* 菜单样式 */
+.arco-menu {
+  background: #fff;
+  border-right: 1px solid #e5e6eb;
+}
+
+.arco-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 4px;
+  margin: 4px 8px;
+}
+
+.arco-menu-item:hover {
+  background-color: #f2f3f5;
+}
+
+.arco-menu-item-selected {
+  background-color: #e8f4ff;
+  color: #165dff;
+}
+
+.arco-menu-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.arco-menu-title {
+  font-size: 14px;
+}
+
+/* Button Styles */
+.arco-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 16px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.arco-btn:hover {
+    border-color: #165dff;
+    color: #165dff;
+}
+
+.arco-btn-primary {
+    background: #165dff;
+    border-color: #165dff;
+    color: #fff;
+}
+
+.arco-btn-primary:hover {
+    background: #4080ff;
+    border-color: #4080ff;
+}
+
+.arco-btn-danger {
+    border-color: #f53f3f;
+    color: #f53f3f;
+}
+
+.arco-btn-danger:hover {
+    background: #f53f3f;
+    color: #fff;
+}
+
+.arco-btn-small {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.arco-btn-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.arco-btn-loading {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #ccc;
+    border-top-color: #165dff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 4px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Button Group Styles */
+.arco-btn-group {
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+.arco-btn-group .arco-btn {
+    position: relative;
+    border-radius: 0;
+    margin-left: -1px;
+}
+
+.arco-btn-group .arco-btn:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    margin-left: 0;
+}
+
+.arco-btn-group .arco-btn:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.arco-btn-group .arco-btn:hover {
+    z-index: 1;
+}
+
+.arco-btn-group-small .arco-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* 表格样式 */
+.arco-table-container {
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.arco-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.arco-table th,
+.arco-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e6eb;
+}
+
+.arco-table th {
+  background: #f7f8fa;
+  font-weight: 600;
+  color: #1d2129;
+}
+
+.arco-table tbody tr:hover {
+  background: #f7f8fa;
+}
+
+.arco-table-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+/* 模态框样式 */
+.arco-modal-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.arco-modal {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  max-height: 80vh;
+  max-width: 90vw;
+  width: 100%;
+  overflow: hidden;
+  margin: 20px;
+  box-sizing: border-box;
+}
+
+.arco-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e6eb;
+}
+
+.arco-modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d2129;
+}
+
+.arco-modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #86909c;
+}
+
+.arco-modal-body {
+  padding: 24px;
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.arco-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid #e5e6eb;
+}
+
+/* 表单样式 */
+.arco-form-item {
+  margin-bottom: 16px;
+}
+
+.arco-form-item-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #1d2129;
+}
+
+.arco-form-item-required .arco-form-item-label::before {
+  content: '*';
+  color: #f53f3f;
+  margin-right: 4px;
+}
+
+.arco-input,
+.arco-textarea,
+.arco-select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.arco-select {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    min-height: 32px;
+    padding: 4px 11px;
+    color: #1d2129;
+    font-size: 14px;
+    background-color: #fff;
+    border: 1px solid #c9cdd4;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.1s cubic-bezier(0, 0, 1, 1);
+    box-sizing: border-box;
+}
+
+.arco-select:hover {
+    border-color: #4080ff;
+}
+
+.arco-select-focused {
+    border-color: #4080ff;
+    box-shadow: 0 0 0 2px rgba(64, 128, 255, 0.1);
+}
+
+.arco-select-view {
+    display: flex;
+    align-items: center;
+    min-height: 22px;
+    position: relative;
+}
+
+.arco-select-search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+    color: #1d2129;
+}
+
+.arco-select-value {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arco-select-placeholder {
+    flex: 1;
+    color: #c9cdd4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arco-select-clear {
+    margin-left: 8px;
+    color: #86909c;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.arco-select-clear:hover {
+    color: #1d2129;
+}
+
+.arco-select-arrow {
+    margin-left: 8px;
+    color: #86909c;
+    font-size: 12px;
+    transition: transform 0.1s;
+}
+
+.arco-select-arrow-up {
+    transform: rotate(180deg);
+}
+
+.arco-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    margin-top: 4px;
+    background: #fff;
+    border: 1px solid #e5e6eb;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.arco-select-option {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.1s;
+    display: flex;
+    align-items: center;
+}
+
+.arco-select-option:hover {
+    background-color: #f2f3f5;
+}
+
+.arco-select-option-selected {
+    background-color: #e8f4ff;
+    color: #4080ff;
+}
+
+.arco-select-option-empty {
+    color: #86909c;
+    text-align: center;
+    cursor: default;
+}
+
+.arco-select-option-empty:hover {
+    background-color: transparent;
+}
+
+.arco-select-checkbox {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #c9cdd4;
+    border-radius: 2px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s;
+}
+
+.arco-select-checkbox-checked {
+    background-color: #4080ff;
+    border-color: #4080ff;
+}
+
+.arco-select-checkbox-inner {
+    color: #fff;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.arco-select {
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.arco-input:focus,
+.arco-textarea:focus,
+.arco-select:focus {
+  outline: none;
+  border-color: #165dff;
+  box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.1);
+}
+
+.arco-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.arco-select {
+  cursor: pointer;
+}
+
+/* 开关样式 */
+.arco-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 22px;
+  background: #c9cdd4;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.arco-switch-checked {
+  background: #165dff;
+}
+
+.arco-switch-handle {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.arco-switch-checked .arco-switch-handle {
+  transform: translateX(22px);
+}
+
+/* 标签样式 */
+.arco-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #f2f3f5;
+  color: #4e5969;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.arco-tag-small {
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+/* 加载样式 */
+.arco-spin {
+  display: inline-block;
+  color: #165dff;
+}
+
+.arco-spin-dot {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e5e6eb;
+  border-top-color: #165dff;
+  border-radius: 50%;
+  animation: arco-spin 1s linear infinite;
+}
+
+.arco-spin-large .arco-spin-dot {
+  width: 32px;
+  height: 32px;
+}
+
+@keyframes arco-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 确认框样式 */
+.arco-popconfirm {
+  position: relative;
+  display: inline-block;
+}
+
+.arco-popconfirm-popup {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e5e6eb;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1001;
+  min-width: 200px;
+}
+
+.arco-popconfirm-content {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #1d2129;
+}
+
+.arco-popconfirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 消息样式 */
+.arco-message {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.arco-message-success {
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+  color: #389e0d;
+}
+
+.arco-message-error {
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  color: #cf1322;
+}

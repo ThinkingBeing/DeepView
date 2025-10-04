@@ -1,0 +1,29 @@
+{
+  "topics": [
+    {
+      "name": "如何让Agent运行结果更准确",
+      "id": "agent-accuracy-research",
+      "description": "研究提升AI Agent准确性的方法和技巧",
+      "push": "feishu",
+      "enabled": true,
+      "sources": ["langchain blog", "anthropic research"]
+    },
+    {
+      "name": "前端性能优化最佳实践",
+      "id": "frontend-performance-optimization",
+      "description": "探索现代前端应用的性能优化策略",
+      "push": "feishu",
+      "enabled": true,
+      "sources": ["openai blog", "reddit ai coding"]
+    },
+    {
+      "name": "微服务架构设计模式",
+      "id": "microservices-design-patterns",
+      "description": "分析微服务架构的设计原则和实践",
+      "push": "wechat",
+      "enabled": false,
+      "sources": ["openai blog"]
+    }
+  ],
+  "defaultPush": "feishu"
+}

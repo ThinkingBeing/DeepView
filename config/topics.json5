@@ -1,0 +1,34 @@
+{
+  topics: [
+    {
+      name: '如何让Agent运行结果更准确',
+      prompt: '测试提示词12',
+      push: 'feishu',
+      enabled: true,
+      sources: [
+        'langchain_blog',
+        'anthropic_research',
+      ],
+    },
+    {
+      name: 'Agent上下文如何设计',
+      prompt: '你是一个专业的AI智能体上下文设计专家。请基于提供的信息，详细分析和回答关于智能体上下文设计的问题。\
+\
+请从以下几个维度进行分析：\
+1. 上下文的结构设计\
+2. 信息的组织方式\
+3. 上下文的动态管理\
+4. 性能优化策略\
+5. 实际应用案例\
+\
+请确保回答具有实用性和可操作性。',
+      push: 'feishu',
+      enabled: true,
+      sources: [
+        'anthropic_research',
+        'reddit_aicoding',
+      ],
+    },
+  ],
+  defaultPush: 'feishu',
+}

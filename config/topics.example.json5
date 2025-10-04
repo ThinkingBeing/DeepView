@@ -1,0 +1,41 @@
+{
+  topics: [
+    {
+      name: "如何让Agent运行结果更准确",
+      prompt: "请围绕以下目标开展研究：\n- 如何系统评估Agent的准确性\n- 提升准确性的关键技术路径\n- 可复现的实验与测试方法\n- 常见错误来源与规避策略",
+      push: "feishu",
+      enabled: true,
+      sources: ["langchain_blog", "anthropic_research"]
+    },
+    {
+      name: "前端性能优化最佳实践",
+      prompt: "生成一个深入的研究与实践指南，涵盖：\n- 关键指标与度量（如TTI、LCP、CLS等）\n- 构建优化策略与代码分割\n- 资源加载与缓存策略\n- 监控与回归测试流程",
+      push: "feishu",
+      enabled: true,
+      sources: ["openai_blog", "reddit_aicoding"]
+    },
+    {
+      name: "AI代码生成最佳实践",
+      prompt: `研究AI代码生成工具的最佳实践：
+      - 提示工程与代码质量
+      - 代码审查与安全考虑
+      - 开发流程集成
+      - 性能与可维护性评估`,
+      push: "feishu",
+      enabled: true,
+      sources: ["anthropic_research", "openai_blog"]
+    },
+    {
+      name: "云原生架构演进",
+      prompt: `深入分析云原生架构的发展趋势：
+      - 容器化与编排技术
+      - 服务网格与可观测性
+      - DevOps与CI/CD最佳实践
+      - 成本优化与资源管理`,
+      push: "wechat",
+      enabled: false,
+      sources: ["reddit_aicoding", "langchain_blog"]
+    }
+  ],
+  defaultPush: "feishu"
+}

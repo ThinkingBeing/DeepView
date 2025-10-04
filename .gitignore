@@ -1,0 +1,6 @@
+node_modules
+projects/**/*.json
+projects/**/*.json5
+projects/**/*.md
+test
+.DS_Store
